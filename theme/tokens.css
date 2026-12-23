@@ -1,0 +1,135 @@
+/* =====================================================================
+   Gom Tờ – THEME TOKENS (Matte Sculpt)  •  v1.0.8
+   Nơi DUY NHẤT định nghĩa màu, chữ, khoảng cách, bo góc, kích thước.
+   index.html chỉ dùng var(--...) từ file này. Muốn đổi giao diện: sửa ở đây.
+   Màu thanh trạng thái Android cũng đọc từ --bar-* bên dưới.
+   Màu nền khởi động Android (res/values/colors.xml: splash_bg) = --canvas.
+   Bản quyền © Hồ Xuân Sơn / 1991 / Huế.
+   ===================================================================== */
+:root{
+  color-scheme:dark;
+
+  /* ---- surfaces ---- */
+  --canvas:#191919;
+  --tile:#2B2B2D;
+  --raised:#3A3A3D;
+  --mute:#55555A;
+  --inverse:#FFFFFF;
+  --on-inverse:#191919;
+  --on-inverse-2:#5C5C61;
+  --ink:#191919;
+
+  /* ---- text ---- */
+  --text-1:#FFFFFF;
+  --text-2:#A8A8AC;
+  --text-3:#6E6E73;
+  --divider:rgba(255,255,255,.12);
+  --divider-inv:rgba(25,25,25,.12);
+  --scrim:rgba(25,25,25,.72);
+  --scrim-soft:rgba(25,25,25,.55);
+
+  /* ---- signals (each has ONE job) ---- */
+  --signal-red:#F02A3E;    /* sculpted object only */
+  --signal-cyan:#12B5F5;   /* data fill only */
+  --signal-amber:#F8A808;  /* one alert capsule per screen */
+  --cyan-wash:rgba(18,181,245,.16);
+
+  /* ---- sculpted clay object ---- */
+  --clay-highlight:#FF6A70;
+  --clay-face:#F02A3E;
+  --clay-skirt:#C01D31;
+  --clay-shade:#7C0D1D;
+  --clay-crease:#4E0611;
+  --clay-lip:#FF8A8C;
+  --clay-groove:#7A0C1C;
+  --pointer:#F6EFEF;
+  --tick-off:#5A5A5F;
+  --object-shadow:rgba(0,0,0,.55);
+
+  /* ---- page paper swatches (filter previews; neutral, not signals) ---- */
+  --paper-warm:#E9E2D2;
+  --paper-white:#FFFFFF;
+  --paper-gray:#C9C9CE;
+  --paper-ink:#2E2E31;
+  --paper-line:#B4B4BA;
+
+  /* ---- type families ---- */
+  --font-numeral:"Anton","Bebas Neue","Barlow Condensed","Oswald",sans-serif;
+  --font-condensed:"Barlow Condensed","Anton",sans-serif;
+  --font-grotesk:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+
+  /* ---- type scale (px = pt at 1x) ---- */
+  --fs-hero:156px;
+  --fs-hero-3:132px;
+  --fs-hero-4:104px;
+  --fs-tile-num:84px;
+  --fs-plate-num:52px;
+  --fs-row-num:52px;
+  --fs-unit:18px;
+  --fs-row-value:17px;
+  --fs-screen-title:28px;
+  --fs-tile-title:25px;
+  --fs-row-title:18px;
+  --fs-label:11px;
+  --fs-label-s:10px;
+  --fs-tab:10px;
+  --fs-prose:15px;
+  --fs-button:13px;
+  --fs-input:16px;
+  --lh-numeral:.82;
+  --track-label:.06em;
+  --track-button:.06em;
+
+  /* ---- spacing ---- */
+  --sa-t:env(safe-area-inset-top,0px);   /* vùng tai thỏ / thanh trạng thái */
+  --sa-b:env(safe-area-inset-bottom,0px);
+  --u:4px;
+  --page:16px;
+  --gap:12px;
+  --pad:16px;
+  --hero-inset:20px;
+  --leader-h:34px;
+  --scroll-bottom:100px;
+  --hit:44px;
+
+  /* ---- radii ---- */
+  --r-mark:3px;
+  --r-row:22px;
+  --r-tile:24px;
+  --r-hero:26px;
+  --r-field:16px;
+  --r-key:20px;
+  --r-sheet:26px;
+  --r-full:9999px;
+
+  /* ---- component sizes ---- */
+  --hero-h:300px;
+  --stat-h:140px;
+  --plate-h:116px;
+  --row-h:62px;
+  --row-h-rich:84px;
+  --object:156px;
+  --object-s:118px;
+  --capsule-h:26px;
+  --round-key:38px;
+  --button-h:52px;
+  --chip-h:36px;
+  --quick-key:68px;
+  --tabbar-h:62px;
+  --tabbar-inset:24px;
+  --tabbar-bottom:22px;
+  --tab-sel-w:84px;
+  --tab-sel-h:50px;
+  --seg-h:40px;
+  --field-h:48px;
+  --toggle-w:52px;
+  --toggle-h:32px;
+  --focus:1.5px;
+  --press:.97;
+  --fab-shadow:0 4px 12px rgba(0,0,0,.4);
+
+  /* ---- Android system bars (status / navigation) ---- */
+  --bar-top:#191919;
+  --bar-bottom:#191919;
+}

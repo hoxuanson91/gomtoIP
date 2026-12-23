@@ -1,0 +1,97 @@
+=====================================================================
+ GOM TỜ – SCAN FILE  •  Bản iPhone (web app)  •  v1.1.0 (build 20261223)
+ Bản quyền © Hồ Xuân Sơn / 1991 / Huế. Bảo lưu mọi quyền.
+=====================================================================
+
+Bản iPhone KHÔNG cài qua App Store. App được đặt lên một trang web có HTTPS,
+rồi mở bằng Safari và "Thêm vào Màn hình chính". Sau đó app có biểu tượng
+riêng, mở toàn màn hình và chạy được KHÔNG CẦN MẠNG.
+
+---------------------------------------------------------------------
+ A. ĐƯA APP LÊN MẠNG (làm 1 lần, miễn phí, bằng GitHub Pages)
+---------------------------------------------------------------------
+ 1. Tạo tài khoản tại github.com (nếu chưa có).
+ 2. Bấm "New repository", đặt tên ví dụ: gomto  → chọn Public → Create.
+ 3. Trong repository vừa tạo: bấm "uploading an existing file".
+ 4. Giải nén GomTo_iPhone_v1.1.0_20261223.zip, kéo TOÀN BỘ nội dung bên
+    trong thư mục GomTo_iPhone (index.html, sw.js, manifest.webmanifest,
+    các thư mục fonts, lib, theme, icons, splash) vào trang tải lên
+    → bấm "Commit changes".
+    (Lưu ý: kéo các tệp BÊN TRONG, không kéo cả thư mục GomTo_iPhone.)
+ 5. Vào Settings → Pages → mục "Branch" chọn main, thư mục / (root) → Save.
+ 6. Đợi 1–2 phút, địa chỉ app sẽ là:
+        https://<tên-tài-khoản>.github.io/gomto/
+
+---------------------------------------------------------------------
+ B. CÀI LÊN IPHONE
+---------------------------------------------------------------------
+ 1. Mở địa chỉ trên bằng Safari.
+ 2. Bấm nút Chia sẻ (ô vuông có mũi tên lên).
+    Trên iOS 26: bấm nút ••• rồi chọn Chia sẻ.
+ 3. Kéo xuống, chọn "Thêm vào MH chính" (bật "Mở dưới dạng ứng dụng web"
+    nếu có) → Thêm.
+ 4. Từ nay luôn mở Gom Tờ bằng biểu tượng trên Màn hình chính.
+    Mở lần đầu khi có mạng; sau đó app chạy được cả khi không có mạng.
+
+ Quan trọng:
+ - Tài liệu quét khi mở trong Safari KHÔNG tự chuyển sang app đã cài
+   (iPhone tách riêng 2 nơi lưu). Safari còn có thể xóa dữ liệu nếu 7 ngày
+   không dùng; app đã cài thì không bị.
+ - Gỡ biểu tượng app = xóa luôn danh sách tài liệu trong app. Tệp đã
+   "Lưu vào Tệp"/"Lưu hình ảnh" vẫn còn. Nên Sao lưu định kỳ (xem mục D).
+ - Đã quét trong Safari rồi mới cài app: trong Safari vào Cài đặt › Sao lưu
+   → Lưu vào Tệp; mở app đã cài › Cài đặt › Khôi phục → chọn tệp .gomto.
+
+---------------------------------------------------------------------
+ C. DÙNG TRÊN IPHONE – KHÁC GÌ BẢN ANDROID
+---------------------------------------------------------------------
+ - Lưu về máy: bấm "Lưu về máy" → bảng chia sẻ mở ra → chọn
+   "Lưu vào Tệp" (PDF) hoặc "Lưu hình ảnh" (JPG vào app Ảnh).
+   Nếu tệp vừa tạo xong mà iPhone chưa cho mở bảng chia sẻ, app hiện
+   "Tệp đã sẵn sàng" → bấm "Lưu" là mở.
+ - Gửi Zalo / Email / Messenger: mở bảng chia sẻ, chọn đúng ứng dụng.
+   Bấm lần 2 với cùng cài đặt thì mở ngay (không tạo lại tệp).
+ - Nút "Camera máy" trên màn chụp: mở app Camera của iPhone, ảnh nét
+   nhất và ổn định nhất; Gom Tờ vẫn tự cắt viền, lọc màu như thường.
+ - Camera trực tiếp bị đứng hình: app tự mở lại (tối đa 2 lần), nếu vẫn
+   treo sẽ chuyển sang "Chụp bằng camera máy".
+ - Quay lại màn trước: bấm nút trên màn hình, hoặc vuốt từ mép trái
+   màn hình sang phải (chỉ khi mở từ Màn hình chính).
+ - Đèn flash: app tự kiểm tra; nếu iPhone không cho bật đèn từ web thì
+   nút Flash được ẩn. Khi đó chụp chỗ đủ sáng, hoặc dùng "Camera máy"
+   (có flash).
+ - Hỏi quyền camera: iPhone có thể hỏi lại mỗi lần mở app. Trong phiên
+   dùng, app giữ camera tạm dừng 30 giây khi rời màn chụp nên quay lại
+   không bị hỏi lại.
+
+---------------------------------------------------------------------
+ D. TÍNH NĂNG MỚI TỪ 1.1.0
+---------------------------------------------------------------------
+ - Tự chụp: đặt máy trên tờ giấy, giữ yên ~1 giây là app tự chụp (vòng
+   xanh quanh nút chụp chạy hết là chụp). Lật trang mới, app tự chụp tiếp.
+   Bật/tắt bằng nút "Tự chụp" trên màn chụp hoặc trong Cài đặt.
+ - CCCD / Thẻ: chọn "CCCD / Thẻ" dưới màn chụp, chụp mặt trước rồi mặt
+   sau. App ghép 2 mặt lên 1 trang A4 đúng kích thước thật (85,6 × 54 mm)
+   để in hoặc nộp. Đặt thẻ trên nền tối cho dễ nhận viền.
+ - Ký tên: trong màn Sửa, bấm "Ký tên" → ký bằng ngón tay (mực xanh/đen)
+   → kéo, đổi cỡ rồi bấm Xong. Chữ ký được lưu để dùng lại.
+ - Lấy chữ: bấm "Lấy chữ" trên trang (hoặc giữ tài liệu ở Trang chủ →
+   Lấy chữ). Đọc tiếng Việt, chạy ngay trên máy, không cần mạng.
+   Sau đó gõ vào ô tìm kiếm là tìm được cả theo nội dung (không cần dấu).
+   Lần đầu mất vài giây để nạp bộ đọc chữ.
+ - Sao lưu / Khôi phục: Cài đặt › Dữ liệu. Tệp .gomto chứa toàn bộ tài
+   liệu, chữ ký, chữ đã nhận dạng. Khôi phục không tạo bản trùng.
+ - Gộp tài liệu: bấm vào tài liệu ở Trang chủ → "Gộp với tài liệu khác".
+
+---------------------------------------------------------------------
+ E. RA BẢN MỚI
+---------------------------------------------------------------------
+ 1. Sửa VER/BUILD trong index.html (dòng const VER='…',BUILD='…').
+ 2. Sửa VERSION trong sw.js cho trùng.
+ 3. Tải các tệp đã đổi lên GitHub (đè tệp cũ).
+ 4. Người dùng mở app sẽ thấy "Đã có bản Gom Tờ mới" → bấm Cập nhật.
+    Tài liệu đã quét vẫn giữ nguyên.
+
+Font Be Vietnam Pro, Anton, Barlow Condensed, JetBrains Mono: giấy phép
+SIL Open Font License (xem fonts/OFL*.txt). Bộ đọc chữ Tesseract.js và
+dữ liệu tiếng Việt: giấy phép Apache 2.0 (xem lib/ocr/LICENSE-tesseract.txt).

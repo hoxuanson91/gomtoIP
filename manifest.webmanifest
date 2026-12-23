@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Gom Tờ – Scan file",
+  "short_name": "Gom Tờ",
+  "description": "Quét, gom trang, xuất PDF/JPG. Bản quyền © Hồ Xuân Sơn / 1991 / Huế.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#191919",
+  "theme_color": "#191919",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
