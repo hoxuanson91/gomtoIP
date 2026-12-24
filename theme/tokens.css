@@ -60,10 +60,10 @@
   --font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 
   /* ---- type scale (px = pt at 1x) ---- */
-  --fs-hero:156px;
-  --fs-hero-3:132px;
-  --fs-hero-4:104px;
-  --fs-tile-num:84px;
+  --fs-hero:116px;
+  --fs-hero-3:100px;
+  --fs-hero-4:80px;
+  --fs-tile-num:62px;
   --fs-plate-num:52px;
   --fs-row-num:52px;
   --fs-unit:18px;
@@ -88,7 +88,7 @@
   --page:16px;
   --gap:12px;
   --pad:16px;
-  --hero-inset:20px;
+  --hero-inset:18px;
   --leader-h:34px;
   --scroll-bottom:100px;
   --hit:44px;
@@ -104,12 +104,12 @@
   --r-full:9999px;
 
   /* ---- component sizes ---- */
-  --hero-h:300px;
-  --stat-h:140px;
+  --hero-h:196px;   /* gọn hơn chuẩn Matte Sculpt (300) theo yêu cầu v1.1.2 */
+  --stat-h:116px;
   --plate-h:116px;
   --row-h:62px;
   --row-h-rich:84px;
-  --object:156px;
+  --object:124px;
   --object-s:118px;
   --capsule-h:26px;
   --round-key:38px;

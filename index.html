@@ -103,16 +103,16 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .hero{position:relative;margin:12px var(--page) 0;height:var(--hero-h);border-radius:var(--r-hero);background:var(--tile);overflow:hidden}
 .hero>.lbl{position:absolute;left:var(--hero-inset);top:var(--hero-inset)}
 .hero .sub{position:absolute;left:var(--hero-inset);top:calc(var(--hero-inset) + 20px);font:500 var(--fs-label-s)/1.3 var(--font-mono);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--text-3);white-space:nowrap}
-.hero .obj{position:absolute;right:10px;top:10px;width:var(--object);height:var(--object)}
-.hero .lock{position:absolute;left:18px;bottom:16px;right:16px}
+.hero .obj{position:absolute;right:8px;top:50%;margin-top:calc(var(--object) / -2);width:var(--object);height:var(--object)}
+.hero .lock{position:absolute;left:18px;bottom:14px;right:calc(var(--object) + 8px)}
 .num.n3{font-size:var(--fs-hero-3)}.num.n4{font-size:var(--fs-hero-4)}
 .obj svg{width:100%;height:100%;display:block;overflow:visible}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin:var(--gap) var(--page) 0}
-.stat{position:relative;height:var(--stat-h);border-radius:var(--r-tile);background:var(--tile);padding:var(--pad);display:flex;flex-direction:column;text-align:left;overflow:hidden;width:100%}
+.stat{position:relative;height:var(--stat-h);border-radius:var(--r-tile);background:var(--tile);padding:14px var(--pad) 12px;display:flex;flex-direction:column;text-align:left;overflow:hidden;width:100%}
 .stat .lock{margin-top:auto}
 .stat .num{font-size:var(--fs-tile-num)}
 .stat .unit{font-size:15px}
-.stat .nm{font:800 15px/1.2 var(--font-grotesk);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.stat .nm{font:800 15px/1.2 var(--font-grotesk);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .stat.inv{background:var(--inverse);color:var(--on-inverse)}
 .stat.inv .lbl{color:var(--on-inverse-2)}
 .stat.inv .num,.stat.inv .unit,.stat.inv .nm{color:var(--on-inverse)}
@@ -401,7 +401,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 #home.on~#toast{bottom:calc(var(--tabbar-h) + var(--tabbar-bottom) + 12px + var(--sa-b))}
 #toast.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
-@media (max-width:370px){:root{--fs-hero:136px;--fs-hero-3:116px;--fs-hero-4:92px;--object:132px;--fs-tile-num:72px;--fs-plate-num:44px}.seg button{padding:0 12px}}
+@media (max-width:370px){:root{--fs-hero:104px;--fs-hero-3:90px;--fs-hero-4:72px;--object:108px;--fs-tile-num:56px;--fs-plate-num:44px}.seg button{padding:0 12px}}
 </style>
 </head>
 <body>
@@ -575,13 +575,14 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stro
    <div class="row"><span class="lbl">BỘ LỌC MẶC ĐỊNH</span><i class="hair"></i><select id="sFilter" aria-label="Bộ lọc mặc định"><option value="orig">Màu gốc</option><option value="color">Tài liệu màu</option><option value="scan">Scan màu</option><option value="bw">Trắng đen sắc nét</option><option value="gray">Thang xám</option></select></div>
    <div class="row"><span class="lbl">ĐỘ NÉT MẶC ĐỊNH</span><i class="hair"></i><select id="sDpi" aria-label="Độ nét mặc định"><option value="150">150 DPI</option><option value="200">200 DPI</option><option value="300">300 DPI</option></select></div>
    <div class="row"><span class="lbl">TIỀN TỐ TÊN TỆP</span><i class="hair"></i><input type="text" id="sPre" maxlength="24" aria-label="Tiền tố tên tệp"></div>
-   <p class="desc">Ví dụ tên tệp: GomTo_20261218_0930</p>
+   <p class="desc" id="sEx">Ví dụ tên tệp: GomTo_20261223_0930</p>
   </div>
   <div class="card">
    <span class="lbl">DỮ LIỆU</span>
    <div class="row"><span class="lbl">LƯU TRÊN MÁY</span><i class="hair"></i><span class="val" id="sUse">…</span></div>
    <div class="row"><span class="lbl">QUYỀN RIÊNG TƯ</span><i class="hair"></i><span class="val">Chỉ trên máy</span></div>
    <div class="row"><span class="lbl">NỀN TẢNG</span><i class="hair"></i><span class="val" id="sPlat">…</span></div>
+   <div class="row"><span class="lbl">NHẬN VIỀN GIẤY</span><i class="hair"></i><span class="val" id="sEng">…</span></div>
    <div class="row"><span class="lbl">GIỮ DỮ LIỆU</span><i class="hair"></i><span class="val" id="sPers">…</span></div>
    <p class="desc">Ảnh và tài liệu chỉ nằm trên máy bạn, không tải lên máy chủ nào.</p>
    <div class="btnrow"><button class="btn" id="sBak"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><rect x="3" y="17" width="18" height="4" rx="1"/></svg>Sao lưu</button><button class="btn" id="sRes"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><rect x="3" y="17" width="18" height="4" rx="1"/></svg>Khôi phục</button></div>
@@ -603,15 +604,17 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 <input type="file" id="fCam" accept="image/*" capture="environment" hidden>
 </div>
 
+<script src="lib/docdetect.js"></script>
 <script>
 {
-const VER='1.1.0',BUILD='20261223';
+const VER='1.1.2',BUILD='20261224';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const AND=(()=>{try{return window.GomToAndroid||null}catch(e){return null}})();
 /* platform: Android app (AND) / iPhone-iPad web app (IOS) / other browsers. STANDALONE = opened from the Home Screen icon */
 const WEB=!AND;
 const IOS=WEB&&(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
 const STANDALONE=navigator.standalone===true||!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+if(AND){document.documentElement.style.setProperty('--sa-t','0px');document.documentElement.style.setProperty('--sa-b','0px')}
 const MAXPX=16e6;                       // iOS refuses canvases above ~16.7 million pixels
 const BMPMAX=IOS?4:6;                   // decoded pages kept in memory (iOS kills tabs that use too much)
 const freeC=c=>{try{if(c&&c.getContext){c.width=0;c.height=0}}catch(e){}}; // give canvas memory back at once (iOS keeps it otherwise)
@@ -670,7 +673,7 @@ async function getImg(p){if(bmpCache.has(p.id))return bmpCache.get(p.id);const u
 async function normalize(file){ // decode (applies EXIF), cap 2400px, re-encode
  const u=URL.createObjectURL(file);let i;try{i=await loadImg(u)}finally{URL.revokeObjectURL(u)}
  const k=Math.min(1,2400/Math.max(i.naturalWidth,i.naturalHeight));const c=canvas(i.naturalWidth*k,i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return canvasToPage(c)}
-async function canvasToPage(c,hintQ){const p={id:uid(),blob:null,w:c.width,h:c.height,quad:null,rot:0,filter:S.filter};if(S.auto){try{const q=detect(c)||hintQ||null;if(q)p.quad=q}catch(e){}}p.blob=await toBlob(c,.88);bmpCache.set(p.id,c);if(bmpCache.size>BMPMAX){const k=bmpCache.keys().next().value;const o=bmpCache.get(k);bmpCache.delete(k);if(o!==cimg&&o.src)URL.revokeObjectURL(o.src)}return p}
+async function canvasToPage(c,hintQ){const p={id:uid(),blob:null,w:c.width,h:c.height,quad:null,rot:0,filter:S.filter};if(S.auto){try{const q=findSheet(c,hintQ);if(q)p.quad=q}catch(e){}}p.blob=await toBlob(c,.88);bmpCache.set(p.id,c);if(bmpCache.size>BMPMAX){const k=bmpCache.keys().next().value;const o=bmpCache.get(k);bmpCache.delete(k);if(o!==cimg&&o.src)URL.revokeObjectURL(o.src)}return p}
 
 /* ---------- document edge detection ----------
    Main path: OpenCV (bundled, offline) – blur, close away the text, Canny edges, contours,
@@ -679,7 +682,22 @@ async function canvasToPage(c,hintQ){const p={id:uid(),blob:null,w:c.width,h:c.h
 let CV=null;
 function loadCV(){try{if(window.cv&&window.cv.Mat){CV=window.cv;return}const sc=document.createElement('script');sc.src='lib/opencv.js';sc.async=true;sc.onerror=()=>{};
  sc.onload=()=>{try{const c=window.cv;if(c&&c.Mat)CV=c;else if(c&&typeof c.then==='function')c.then(m=>{CV=m});else if(c)c.onRuntimeInitialized=()=>{CV=c}}catch(e){}};document.head.appendChild(sc)}catch(e){}}
-function detect(src,maxSide=640){if(CV){try{const q=detectCV(src,maxSide);if(q!==undefined)return q}catch(e){console.warn('cv',e)}}return detectJS(src)}
+/* v1.1.1: DocDetect (lib/docdetect.js) – pure JS, same result on iPhone and Android:
+   Hough lines -> every possible sheet outline -> scored on the photo by a model trained on hard cases
+   (white desk, keyboard, sheets underneath, tables printed on the page, folded corners, fingers),
+   then each side is re-fitted on the full-size photo (sub-pixel). OpenCV, when loaded, only adds candidates. */
+const grabs={};
+function grab(src,maxSide,slot){const W0=dimW(src),H0=dimH(src);const k=Math.min(1,maxSide/Math.max(W0,H0));const w=Math.max(16,Math.round(W0*k)),h=Math.max(16,Math.round(H0*k));
+ const c=grabs[slot]||(grabs[slot]=canvas(w,h));if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,w,h);return{d:x.getImageData(0,0,w,h).data,w,h,k}}
+function detect(src,maxSide=480,prior,o){o=o||{};let g;try{g=grab(src,maxSide,'find')}catch(e){return null}
+ const extra=[];if(CV&&!o.fast){try{const q=detectCV(src,640);if(q)extra.push(q.map(p=>[p[0]*g.k,p[1]*g.k]))}catch(e){}}
+ let r=null;try{if(window.DocDetect)r=DocDetect.find(g.d,g.w,g.h,{prior:prior&&prior.map(p=>[p[0]*g.k,p[1]*g.k]),extra,maxLines:o.lines||40})}catch(e){console.warn('docdetect',e)}
+ if(r)return r.q.map(p=>[p[0]/g.k,p[1]/g.k]);
+ if(!window.DocDetect){try{return CV?detectCV(src,640):detectJS(src)}catch(e){return null}}
+ return null}
+/* sides re-fitted on a big copy of the photo: corners land within a pixel or two, folded/covered corners included */
+function refineQuad(src,q,maxSide=1600){if(!q||!window.DocDetect)return q;try{const g=grab(src,maxSide,'refine');const r=DocDetect.refine(g.d,g.w,g.h,q.map(p=>[p[0]*g.k,p[1]*g.k]));if(maxSide>900){freeC(grabs.refine);delete grabs.refine}return r.map(p=>[p[0]/g.k,p[1]/g.k])}catch(e){console.warn('refine',e);return q}}
+function findSheet(src,hint){let q=detect(src,480,hint);if(!q&&hint)q=hint;return q?refineQuad(src,q):null}
 function detectCV(src,maxSide){
  const cv=CV,W0=dimW(src),H0=dimH(src);const k=Math.min(1,maxSide/Math.max(W0,H0));const w=Math.max(16,Math.round(W0*k)),h=Math.max(16,Math.round(H0*k));
  const c=src.__small&&src.width===w?src:canvas(w,h);if(c!==src){const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,w,h)}
@@ -914,7 +932,7 @@ async function openCam(mode,keep){if(!keep){camCount=0;camRestarts=0;cardSides.l
   stopCam(true)}
  $('#nocam').classList.remove('on');
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){noCam('Trình duyệt này không hỗ trợ mở camera trực tiếp.');return}
- try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false});const v=$('#vid');v.srcObject=stream;await v.play().catch(()=>{});flashCap();liveStart()}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920},aspectRatio:{ideal:4/3}},audio:false});const v=$('#vid');v.srcObject=stream;await v.play().catch(()=>{});flashCap();liveStart()}
  catch(e){noCam(e&&e.name==='NotAllowedError'?(IOS?'Bạn chưa cho phép camera. Vào Cài đặt iPhone › Safari › Camera, chọn Cho phép. Hoặc bấm Chụp bằng camera máy bên dưới.':'Bạn chưa cho phép Gom Tờ dùng camera. Hãy cấp quyền trong cài đặt trình duyệt, hoặc chụp bằng camera máy.'):'Không mở được camera trên thiết bị này.')}}
 function noCam(t){$('#nocamT').textContent=t;$('#nocam').classList.add('on');$('#frame').style.display='none'}
 /* iPhone asks for camera permission again on every getUserMedia call in Home Screen apps.
@@ -940,7 +958,7 @@ function setHint(){const ok=!!liveQ&&liveHit>=2;$('#hint').classList.toggle('ok'
 function liveStop(){clearTimeout(liveT);liveT=0;liveQ=null;liveHit=0;liveMiss=0;$('#view').classList.remove('found')}
 function liveStart(){clearTimeout(liveT);const tick=()=>{liveT=setTimeout(tick,S.auto?140:600);if(camWatch())return;if(!S.auto||document.hidden||curScr!=='cam')return;const v=$('#vid');if(!stream||!v.videoWidth)return;
  const k=400/Math.max(v.videoWidth,v.videoHeight);const w=Math.round(v.videoWidth*k),h=Math.round(v.videoHeight*k);if(liveC.width!==w||liveC.height!==h){liveC.width=w;liveC.height=h}liveC.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0,w,h);
- let q=null;try{q=detect(liveC,400)}catch(e){}
+ let q=null;try{q=detect(liveC,400,liveQ&&liveQ.map(p=>[p[0]*k,p[1]*k]),{fast:1,lines:26});if(q)q=DocDetect.refine(grab(liveC,400,'live').d,w,h,q)}catch(e){}
  const sig=frameSig(liveC);const motion=lastSig?sigDiff(sig,lastSig):99;lastSig=sig;if(shotSig&&!armed&&sigDiff(sig,shotSig)>14)armed=true;let qmove=1;
  if(q){q=q.map(p=>[p[0]/k,p[1]/k]);if(lastRawQ)qmove=Math.max(...q.map((p,i)=>Math.hypot(p[0]-lastRawQ[i][0],p[1]-lastRawQ[i][1])))/Math.max(v.videoWidth,v.videoHeight);lastRawQ=q;const near=liveQ&&q.every((p,i)=>Math.hypot(p[0]-liveQ[i][0],p[1]-liveQ[i][1])<Math.max(v.videoWidth,v.videoHeight)*.08);liveQ=near?liveQ.map((p,i)=>[p[0]*.45+q[i][0]*.55,p[1]*.45+q[i][1]*.55]):q;liveHit=near?liveHit+1:1;liveMiss=0}
  else{lastRawQ=null;if(++liveMiss>3){liveQ=null;liveHit=0}}
@@ -1142,7 +1160,7 @@ $('#cwrap').addEventListener('pointermove',e=>{if(drag===null)return;const w=$('
 function loupe(pt,fx){const L=$('#loupe'),x=L.getContext('2d'),k=+$('#cwrap').dataset.k,z=3,R=60/(k*z);L.classList.add('on');L.style.left=(fx<$('#cbox').clientWidth/2?$('#cbox').clientWidth-134:14)+'px';x.fillStyle='#000';x.fillRect(0,0,L.width,L.height);try{x.drawImage(cimg,pt[0]-R,pt[1]-R,R*2,R*2,0,0,L.width,L.height)}catch(e){}x.strokeStyle=tok('inverse')||'#fff';x.lineWidth=3;x.beginPath();x.moveTo(L.width/2,L.height/2-26);x.lineTo(L.width/2,L.height/2+26);x.moveTo(L.width/2-26,L.height/2);x.lineTo(L.width/2+26,L.height/2);x.stroke()}
 $('#cwrap').addEventListener('pointerup',()=>{drag=null;$('#loupe').classList.remove('on')});$('#cwrap').addEventListener('pointercancel',()=>{drag=null;$('#loupe').classList.remove('on')});
 $('#cFull').onclick=()=>{const p=cur.pages[idx];cq=[[0,0],[p.w,0],[p.w,p.h],[0,p.h]];drawCrop()};
-$('#cAuto').onclick=()=>{const q=detect(cimg);if(q){cq=q;drawCrop();toast('Đã nhận diện 4 góc')}else toast('Chưa nhận ra viền giấy, bạn kéo tay giúp nhé')};
+$('#cAuto').onclick=()=>{const q=findSheet(cimg);if(q){cq=q;drawCrop();toast('Đã nhận diện 4 góc')}else toast('Chưa nhận ra viền giấy, bạn kéo tay giúp nhé')};
 $('#cX').onclick=()=>{show('edit')};
 $('#cOk').onclick=()=>{const p=cur.pages[idx];const area=Math.abs(cq.reduce((a,q,i)=>{const n=cq[(i+1)%4];return a+q[0]*n[1]-n[0]*q[1]},0))/2;if(area<p.w*p.h*.02){toast('Vùng cắt quá nhỏ');return}
  const full=cq.every((q,i)=>Math.abs(q[0]-[0,p.w,p.w,0][i])<1&&Math.abs(q[1]-[0,0,p.h,p.h][i])<1);p.quad=full?null:cq.map(q=>[q[0],q[1]]);p.manual=!full;persist();show('edit');drawEditor()};
@@ -1225,7 +1243,7 @@ $$('.shr button').forEach(b=>b.onclick=async()=>{const ch=b.dataset.s;if(!AND)re
 /* ---------- settings ---------- */
 function openSettings(){const v=(AND&&(()=>{try{return AND.version()}catch(e){return''}})())||VER;$('#sVer').textContent=`PHIÊN BẢN ${v} • BUILD ${BUILD}`;$('#sFoot').textContent=`Gom Tờ – Scan file v${v}`;$('#sAuto').checked=!!S.auto;$('#sShot').checked=!!S.autoShot;$('#sFilter').value=S.filter;$('#sDpi').value=String(S.dpi);$('#sPre').value=S.prefix;let b=0,n=0;docs.forEach(d=>d.pages.forEach(p=>{b+=p.blob.size||0;n++}));$('#sUse').textContent=`${docs.length} tài liệu • ${n} trang • ${fmtSize(b)}`;
  $('#sPlat').textContent=AND?'Android':IOS?(STANDALONE?'iPhone • Đã cài':'iPhone • Safari'):(STANDALONE?'Web • Đã cài':'Trình duyệt');
- $('#sPers').textContent=AND||(IOS&&STANDALONE)?'An toàn':'…';$('#sHow').hidden=!(IOS&&!STANDALONE);
+ $('#sEx').textContent='Ví dụ tên tệp: '+defName();$('#sPers').textContent=AND||(IOS&&STANDALONE)?'An toàn':'…';$('#sEng').textContent=(window.DocDetect?'DocDetect 2':'Cơ bản')+(CV?' + OpenCV':'');$('#sHow').hidden=!(IOS&&!STANDALONE);
  if(WEB&&!(IOS&&STANDALONE)){try{navigator.storage.persisted().then(p=>{$('#sPers').textContent=p?'An toàn':(IOS?'Có thể bị xóa':'Chưa bật')}).catch(()=>{$('#sPers').textContent='Không rõ'})}catch(e){$('#sPers').textContent='Không rõ'}}
  show('set')}
 $('#goSet').onclick=openSettings;
@@ -1238,7 +1256,7 @@ if(IOS&&STANDALONE){let sx=-1,sy=0,fired=false;
  document.addEventListener('touchstart',e=>{const t=e.touches[0];if(e.touches.length===1&&t.clientX<24&&curScr!=='home'){sx=t.clientX;sy=t.clientY;fired=false}else sx=-1},{passive:true});
  document.addEventListener('touchmove',e=>{if(sx<0||fired)return;const t=e.touches[0];if(t.clientX-sx>70&&Math.abs(t.clientY-sy)<50){fired=true;sx=-1;window.gomtoBack()}},{passive:true})}$('#sBack').onclick=()=>{show('home');renderList()};
 $('#sAuto').onchange=e=>{S.auto=e.target.checked;saveS()};$('#sShot').onchange=e=>{S.autoShot=e.target.checked;saveS()};$('#sFilter').onchange=e=>{S.filter=e.target.value;saveS()};$('#sDpi').onchange=e=>{S.dpi=+e.target.value;saveS()};
-$('#sPre').onchange=e=>{S.prefix=e.target.value.replace(/[^\p{L}\p{N}_-]+/gu,'').slice(0,24)||'GomTo';e.target.value=S.prefix;saveS()};
+$('#sPre').onchange=e=>{S.prefix=e.target.value.replace(/[^\p{L}\p{N}_-]+/gu,'').slice(0,24)||'GomTo';e.target.value=S.prefix;$('#sEx').textContent='Ví dụ tên tệp: '+defName();saveS()};
 $('#sWipe').onclick=async()=>{if(!docs.length){toast('Chưa có tài liệu nào');return}const ok=await dialog({title:'Xóa toàn bộ tài liệu?',text:`${docs.length} tài liệu sẽ bị xóa khỏi Gom Tờ và không khôi phục được. Tệp đã lưu về máy vẫn còn.`,buttons:[{label:'Hủy'},{label:'Xóa hết',kind:'d',value:1}]});if(!ok)return;await db.clear();docs=[];cur=null;bmpCache.clear();pvCache.clear();openSettings();toast('Đã xóa toàn bộ tài liệu')};
 
 /* ---------- demo page (photo of a sheet on a desk) ---------- */
@@ -1256,7 +1274,7 @@ async function demo(){const W=1500,H=2000,c=canvas(W,H),x=c.getContext('2d');con
  const sh=x.createLinearGradient(0,0,W,0);sh.addColorStop(0,'rgba(0,0,0,.08)');sh.addColorStop(.6,'rgba(255,255,255,0)');sh.addColorStop(1,'rgba(0,0,0,.12)');x.fillStyle=sh;x.fillRect(0,0,W,H);
  cur=null;camReturn='home';const p=await canvasToPage(c);await addPages([p]);openEditor();toast(p.quad?'Đã tự nhận diện 4 góc và cắt viền giấy':'Đã thêm trang mẫu',2800)}
 
-if(/[?&]selftest/.test(location.search))window.__t={applyFilter,detect,detectJS,detectCV:(c,m)=>detectCV(c,m||640),cvReady:()=>!!CV,demo,mergeMenu,openDoc:(id)=>openDoc(id,false),docs:()=>docs,closeDB:()=>{try{idb.close()}catch(e){}},dbAll:()=>db.all(),render,cur:()=>cur};
+if(/[?&]selftest/.test(location.search))window.__t={applyFilter,detect,findSheet,refineQuad,detectJS,detectCV:(c,m)=>detectCV(c,m||640),cvReady:()=>!!CV,demo,mergeMenu,openDoc:(id)=>openDoc(id,false),docs:()=>docs,closeDB:()=>{try{idb.close()}catch(e){}},dbAll:()=>db.all(),render,cur:()=>cur};
 /* ---------- Android back button ---------- */
 window.gomtoBack=function(){
  if($('#prog').classList.contains('on'))return true;

@@ -1,5 +1,5 @@
 =====================================================================
- GOM TỜ – SCAN FILE  •  Bản iPhone (web app)  •  v1.1.0 (build 20261223)
+ GOM TỜ – SCAN FILE  •  Bản iPhone (web app)  •  v1.1.2 (build 20261224)
  Bản quyền © Hồ Xuân Sơn / 1991 / Huế. Bảo lưu mọi quyền.
 =====================================================================
 
@@ -13,7 +13,7 @@ riêng, mở toàn màn hình và chạy được KHÔNG CẦN MẠNG.
  1. Tạo tài khoản tại github.com (nếu chưa có).
  2. Bấm "New repository", đặt tên ví dụ: gomto  → chọn Public → Create.
  3. Trong repository vừa tạo: bấm "uploading an existing file".
- 4. Giải nén GomTo_iPhone_v1.1.0_20261223.zip, kéo TOÀN BỘ nội dung bên
+ 4. Giải nén GomTo_iPhone_v1.1.2_20261224.zip, kéo TOÀN BỘ nội dung bên
     trong thư mục GomTo_iPhone (index.html, sw.js, manifest.webmanifest,
     các thư mục fonts, lib, theme, icons, splash) vào trang tải lên
     → bấm "Commit changes".
