@@ -607,7 +607,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 <script src="lib/docdetect.js"></script>
 <script>
 {
-const VER='1.1.2',BUILD='20261224';
+const VER='1.1.3',BUILD='20261224';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const AND=(()=>{try{return window.GomToAndroid||null}catch(e){return null}})();
 /* platform: Android app (AND) / iPhone-iPad web app (IOS) / other browsers. STANDALONE = opened from the Home Screen icon */
@@ -673,7 +673,10 @@ async function getImg(p){if(bmpCache.has(p.id))return bmpCache.get(p.id);const u
 async function normalize(file){ // decode (applies EXIF), cap 2400px, re-encode
  const u=URL.createObjectURL(file);let i;try{i=await loadImg(u)}finally{URL.revokeObjectURL(u)}
  const k=Math.min(1,2400/Math.max(i.naturalWidth,i.naturalHeight));const c=canvas(i.naturalWidth*k,i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return canvasToPage(c)}
-async function canvasToPage(c,hintQ){const p={id:uid(),blob:null,w:c.width,h:c.height,quad:null,rot:0,filter:S.filter};if(S.auto){try{const q=findSheet(c,hintQ);if(q)p.quad=q}catch(e){}}p.blob=await toBlob(c,.88);bmpCache.set(p.id,c);if(bmpCache.size>BMPMAX){const k=bmpCache.keys().next().value;const o=bmpCache.get(k);bmpCache.delete(k);if(o!==cimg&&o.src)URL.revokeObjectURL(o.src)}return p}
+let noEdgeT=0;function noEdgeNote(){clearTimeout(noEdgeT);noEdgeT=setTimeout(()=>toast('Chưa chắc viền tờ giấy ở trang vừa chụp, app giữ nguyên ảnh. Bấm Căn chỉnh để chọn 4 góc',4200),600)}
+async function canvasToPage(c,hintQ){const p={id:uid(),blob:null,w:c.width,h:c.height,quad:null,rot:0,filter:S.filter};if(S.auto){try{const q=findSheet(c,hintQ);if(q)p.quad=q}catch(e){}
+ /* no sheet found with confidence: keep the photo as it is (no 'scan' whitening that would burn the table and objects) */
+ if(!p.quad){p.filter='orig';noEdgeNote()}}p.blob=await toBlob(c,.88);bmpCache.set(p.id,c);if(bmpCache.size>BMPMAX){const k=bmpCache.keys().next().value;const o=bmpCache.get(k);bmpCache.delete(k);if(o!==cimg&&o.src)URL.revokeObjectURL(o.src)}return p}
 
 /* ---------- document edge detection ----------
    Main path: OpenCV (bundled, offline) – blur, close away the text, Canny edges, contours,
